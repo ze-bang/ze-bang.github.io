@@ -288,14 +288,14 @@
     <section id="code">
       <h2>Methods &amp; Code</h2>
       <p class="lead">
-        Four engines carry most of my numerics, each validated against exact diagonalization or an analytic limit.
+        Five engines carry most of my numerics, each validated against exact diagonalization or an analytic limit. The exact-diagonalization, NLCE and classical Monte Carlo codes read one shared model file, so a spin model is written once and run in each.
       </p>
       <div class="code-grid">
 
         <a class="code-card featured" href="https://github.com/ze-bang/QED_Spin" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-atom"></i><strong>QED &mdash; Quantum Exact Diagonalization</strong></div>
           <p>
-            My main workhorse: a C++17 / CUDA / MPI engine with first-class Python bindings. Ground states and low-lying spectra via Lanczos, block Lanczos and Krylov&ndash;Schur; finite-temperature thermodynamics via FTLM, LTLM, OFTLM, mTPQ and KPM; static and dynamical structure factors <em>S</em>(<em>Q</em>,&omega;,<em>T</em>). The symmetry engine handles U(1) S<sup>z</sup> and S<sup>z</sup> parity, spatial groups, global spin flip, time reversal, SU(2) total spin, and <em>full non-abelian point-group irreps</em> through a factorized little-group construction, with matrix-free representative walks at scale. Runs on OpenMP, a single GPU (cuBLAS / cuSPARSE), or multi-rank MPI with multi-GPU NCCL.
+            My main workhorse: a C++17 / CUDA / MPI engine with first-class Python bindings. Ground states and low-lying spectra via Lanczos, block Lanczos and Krylov&ndash;Schur; finite-temperature thermodynamics via FTLM, LTLM, OFTLM, mTPQ and KPM; static and dynamical structure factors <em>S</em>(<em>Q</em>,&omega;,<em>T</em>). The symmetry engine handles U(1) S<sup>z</sup> and S<sup>z</sup> parity, spatial groups, global spin flip, time reversal, SU(2) total spin, and <em>full non-abelian point-group irreps</em> through a factorized little-group construction, with matrix-free representative walks at scale. Runs on OpenMP, a single GPU (cuBLAS / cuSPARSE), or multi-rank MPI with multi-GPU NCCL. Reads spin-&frac12; models from the shared spin_model file.
           </p>
           <div class="stack"><span>C++17</span><span>CUDA</span><span>MPI</span><span>Python</span><span>HDF5</span></div>
         </a>
@@ -303,7 +303,7 @@
         <a class="code-card featured" href="https://github.com/ze-bang/Classical_MCMC_Spin" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-magnet"></i><strong>ClassicalSpin_Cpp</strong></div>
           <p>
-            A C++20 / CUDA framework for classical spin systems, covering the whole path from ground state to spectroscopy: simulated annealing, MPI parallel tempering, Landau&ndash;Lifshitz molecular dynamics, and pump&ndash;probe and two-dimensional coherent spectroscopy. Lattices include honeycomb (BCAO, Kitaev), pyrochlore, and a mixed SU(2)&nbsp;+&nbsp;SU(3) TmFeO&#8323; construction, with an extensible geometry layer, N-dimensional parameter sweeps, and HDF5 output for large datasets.
+            A C++20 / CUDA framework for classical spin systems, covering the whole path from ground state to spectroscopy: simulated annealing, MPI parallel tempering, Landau&ndash;Lifshitz molecular dynamics, and pump&ndash;probe and two-dimensional coherent spectroscopy. Lattices include honeycomb (BCAO, Kitaev), pyrochlore, and a mixed SU(2)&nbsp;+&nbsp;SU(3) TmFeO&#8323; construction, with an extensible geometry layer, N-dimensional parameter sweeps, and HDF5 output for large datasets. Any model in the shared spin_model file runs in its classical limit.
           </p>
           <div class="stack"><span>C++20</span><span>CUDA</span><span>MPI</span><span>OpenMP</span><span>2DCS</span></div>
         </a>
@@ -311,9 +311,17 @@
         <a class="code-card featured" href="https://github.com/ze-bang/QED_NLCE_Spin" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-sitemap"></i><strong>QED_NLCE</strong></div>
           <p>
-            Numerical linked-cluster expansion for frustrated spin-&frac12; models on the pyrochlore and triangular lattices. It owns the NLCE mathematics&mdash;cluster generation from canonical graph certificates, embedding multiplicities, subcluster tables, weighted subtraction and resummation&mdash;and dispatches every cluster diagonalization to QED, routing each one through an exact or a thermal-Lanczos tier according to its Hilbert-space dimension.
+            Numerical linked-cluster expansion for frustrated spin-&frac12; models: built in for the pyrochlore and triangular lattices, and for any lattice described in a spin_model file. It owns the NLCE mathematics&mdash;cluster generation from canonical graph certificates, embedding multiplicities, subcluster tables, weighted subtraction and resummation&mdash;and dispatches every cluster diagonalization to QED, routing each one through an exact or a thermal-Lanczos tier according to its Hilbert-space dimension.
           </p>
           <div class="stack"><span>Python</span><span>NLCE</span><span>pynauty</span><span>QED</span></div>
+        </a>
+
+        <a class="code-card featured" href="https://github.com/ze-bang/QMC_Spin" target="_blank" rel="noopener">
+          <div class="card-head"><i class="fas fa-dice"></i><strong>QMC_Spin &mdash; Quantum Monte Carlo</strong></div>
+          <p>
+            Sign-free quantum Monte Carlo for spin-&frac12; lattice models on chains and on square, triangular, honeycomb, kagome and pyrochlore lattices, with one shared lattice, model and error-analysis layer: a directed-loop stochastic series expansion (SSE) for XXZ models, an SSE for transverse-field Ising models with random fields, and a continuous-time worm algorithm with per-site random transverse fields, pyrochlore fields along any direction and hexagon moves. Replica exchange in temperature, checkpointing and a provenance record for every run. Each engine is checked against the Bethe ansatz, free fermions and exact diagonalization.
+          </p>
+          <div class="stack"><span>C++20</span><span>Python</span><span>nanobind</span><span>SSE</span><span>Worm</span></div>
         </a>
 
         <a class="code-card featured" href="https://github.com/ze-bang/DDMRG_FT_Spin" target="_blank" rel="noopener">
@@ -322,6 +330,14 @@
             Finite-temperature spectral functions without a time axis: purification of the thermal state combined with frequency-domain dynamical DMRG, built on a symmetry-resolved block-sparse tensor engine. Because each frequency is solved as an independent linear system rather than propagated, no error accumulates along a time evolution and the whole frequency grid parallelizes trivially. Covers spin chains and two-dimensional models&mdash;J&#8321;&ndash;J&#8322; triangular among them&mdash;with sector-resolved exact diagonalization for validation and quantum Fisher information as a witness.
           </p>
           <div class="stack"><span>Python</span><span>Purification</span><span>DDMRG</span><span>QFI</span></div>
+        </a>
+
+        <a class="code-card featured" href="https://github.com/ze-bang/spin_model" target="_blank" rel="noopener">
+          <div class="card-head"><i class="fas fa-file-code"></i><strong>spin_model &mdash; one model file for spin codes</strong></div>
+          <p>
+            A JSON format and its reference reader for any spin Hamiltonian: a lattice (unit cell, bonds, plaquettes, cluster) or an explicit site list, any spin length on each site, and any sum of products of spin operators, from exchange matrices and single-ion anisotropy to ring exchange. The reader checks Hermiticity, finds conserved quantities, computes a model hash that each result records, and provides a reference exact diagonalization for any spin, the classical energy and a QMC sign certificate. Codes refuse, with the reason, any term they cannot treat.
+          </p>
+          <div class="stack"><span>Python</span><span>JSON</span><span>ED</span></div>
         </a>
 
       </div>
