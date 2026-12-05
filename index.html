@@ -288,7 +288,7 @@
     <section id="code">
       <h2>Methods &amp; Code</h2>
       <p class="lead">
-        Five engines carry most of my numerics, each validated against exact diagonalization or an analytic limit. The exact-diagonalization, NLCE, classical and quantum Monte Carlo codes read one shared model file, so a spin model is written once and run in each.
+        Five engines carry most of my numerics, each validated against exact diagonalization or an analytic limit. All five read one shared model file, so a spin model is written once and run in each.
       </p>
       <div class="code-grid">
 
@@ -324,12 +324,12 @@
           <div class="stack"><span>C++20</span><span>Python</span><span>nanobind</span><span>SSE</span><span>Worm</span></div>
         </a>
 
-        <a class="code-card featured" href="https://github.com/ze-bang/DDMRG_FT_Spin" target="_blank" rel="noopener">
-          <div class="card-head"><i class="fas fa-wave-square"></i><strong>ddmrg_ft</strong></div>
+        <a class="code-card featured" href="https://github.com/ze-bang/DMRG_Spin" target="_blank" rel="noopener">
+          <div class="card-head"><i class="fas fa-link"></i><strong>DMRG_Spin &mdash; Density-Matrix Renormalization Group</strong></div>
           <p>
-            Finite-temperature spectral functions without a time axis: purification of the thermal state combined with frequency-domain dynamical DMRG, built on a symmetry-resolved block-sparse tensor engine. Because each frequency is solved as an independent linear system rather than propagated, no error accumulates along a time evolution and the whole frequency grid parallelizes trivially. Covers spin chains and two-dimensional models&mdash;J&#8321;&ndash;J&#8322; triangular among them&mdash;with sector-resolved exact diagonalization for validation and quantum Fisher information as a witness.
+            One interface to three matrix-product-state engines, TeNPy, block2 and ITensorMPS on the GPU, for any spin lattice and any spin length read from the shared spin_model file: finite clusters, cylinders and tori, and infinite cylinders with momentum-resolved transfer-matrix spectra. Ground and excited states with truncation analysis; time evolution by TEBD and TDVP; finite temperature by purification and METTS; dynamical correlations and spectra at zero and finite temperature, from real time or the correction vector, with sum-rule and detailed-balance checks and quantum Fisher information. Each engine is checked against exact diagonalization on every model it accepts, and refuses the others with the reason.
           </p>
-          <div class="stack"><span>Python</span><span>Purification</span><span>DDMRG</span><span>QFI</span></div>
+          <div class="stack"><span>Python</span><span>TeNPy</span><span>block2</span><span>ITensors</span><span>GPU</span></div>
         </a>
 
         <a class="code-card featured" href="https://github.com/ze-bang/spin_model" target="_blank" rel="noopener">
