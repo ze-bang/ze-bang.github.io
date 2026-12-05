@@ -288,7 +288,7 @@
     <section id="code">
       <h2>Methods &amp; Code</h2>
       <p class="lead">
-        Five engines carry most of my numerics, each validated against exact diagonalization or an analytic limit. The exact-diagonalization, NLCE and classical Monte Carlo codes read one shared model file, so a spin model is written once and run in each.
+        Five engines carry most of my numerics, each validated against exact diagonalization or an analytic limit. The exact-diagonalization, NLCE, classical and quantum Monte Carlo codes read one shared model file, so a spin model is written once and run in each.
       </p>
       <div class="code-grid">
 
@@ -319,7 +319,7 @@
         <a class="code-card featured" href="https://github.com/ze-bang/QMC_Spin" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-dice"></i><strong>QMC_Spin &mdash; Quantum Monte Carlo</strong></div>
           <p>
-            Sign-free quantum Monte Carlo for spin-&frac12; lattice models on chains and on square, triangular, honeycomb, kagome and pyrochlore lattices, with one shared lattice, model and error-analysis layer: a directed-loop stochastic series expansion (SSE) for XXZ models, an SSE for transverse-field Ising models with random fields, and a continuous-time worm algorithm with per-site random transverse fields, pyrochlore fields along any direction and hexagon moves. Replica exchange in temperature, checkpointing and a provenance record for every run. Each engine is checked against the Bethe ansatz, free fermions and exact diagonalization.
+            Sign-free quantum Monte Carlo for spin lattice models. A general stochastic series expansion runs any spin_model file with one- and two-site terms and any spin length, after checking that the model is sign-free (it refuses others with the reason). Specialized engines cover spin-&frac12; models on chains and on square, triangular, honeycomb, kagome and pyrochlore lattices, with one shared lattice, model and error-analysis layer: a directed-loop stochastic series expansion (SSE) for XXZ models, an SSE for transverse-field Ising models with random fields, and a continuous-time worm algorithm with per-site random transverse fields, pyrochlore fields along any direction and hexagon moves. Replica exchange in temperature, checkpointing and a provenance record for every run. Each engine is checked against the Bethe ansatz, free fermions and exact diagonalization.
           </p>
           <div class="stack"><span>C++20</span><span>Python</span><span>nanobind</span><span>SSE</span><span>Worm</span></div>
         </a>
