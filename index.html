@@ -288,9 +288,17 @@
     <section id="code">
       <h2>Methods &amp; Code</h2>
       <p class="lead">
-        Five engines carry most of my numerics, each validated against exact diagonalization or an analytic limit. All five read one shared model file, so a spin model is written once and run in each.
+        Five engines carry most of my numerics, each validated against exact diagonalization or an analytic limit. All five read one shared model file, so a spin model is written once and run in each, and Spin_Suite brings them under one roof.
       </p>
       <div class="code-grid">
+
+        <a class="code-card featured" href="https://github.com/ze-bang/Spin_Suite" target="_blank" rel="noopener">
+          <div class="card-head"><i class="fas fa-layer-group"></i><strong>Spin_Suite &mdash; one front door to every method</strong></div>
+          <p>
+            Describe a spin model once, as a spin_model file, and ask for a task: ground state, spectrum, thermodynamics, dynamical structure factor, quench or classical order. Spin_Suite asks each engine below whether it can do that task on that model, and lists which methods can and which cannot, with the engine&rsquo;s own reason (a sign problem for quantum Monte Carlo, thermodynamics only for the linked-cluster expansion). It runs the methods that can, each in its own environment, returns every answer in one HDF5 result format (units, error bars, the model&rsquo;s hash and the code&rsquo;s version), and compares the methods with each other and with exact diagonalization where the cluster is small enough. Each release is the set of engine versions that passed this shared test together.
+          </p>
+          <div class="stack"><span>Python</span><span>HDF5</span><span>QMC</span><span>DMRG</span><span>NLCE</span><span>ED</span></div>
+        </a>
 
         <a class="code-card featured" href="https://github.com/ze-bang/QED_Spin" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-atom"></i><strong>QED &mdash; Quantum Exact Diagonalization</strong></div>
@@ -319,7 +327,7 @@
         <a class="code-card featured" href="https://github.com/ze-bang/QMC_Spin" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-dice"></i><strong>QMC_Spin &mdash; Quantum Monte Carlo</strong></div>
           <p>
-            Sign-free quantum Monte Carlo for spin lattice models. A general stochastic series expansion runs any spin_model file with one- and two-site terms and any spin length, after checking that the model is sign-free (it refuses others with the reason). Specialized engines cover spin-&frac12; models on chains and on square, triangular, honeycomb, kagome and pyrochlore lattices, with one shared lattice, model and error-analysis layer: a directed-loop stochastic series expansion (SSE) for XXZ models, an SSE for transverse-field Ising models with random fields, and a continuous-time worm algorithm with per-site random transverse fields, pyrochlore fields along any direction and hexagon moves. Replica exchange in temperature, checkpointing and a provenance record for every run. Each engine is checked against the Bethe ansatz, free fermions and exact diagonalization.
+            Sign-free quantum Monte Carlo for spin lattice models. A general stochastic series expansion runs any spin_model file with one- and two-site terms and any spin length, after checking that the model is sign-free (it refuses others with the reason). Specialized engines cover spin-&frac12; models on chains and on square, triangular, honeycomb, kagome and pyrochlore lattices, with one shared lattice, model and error-analysis layer: a directed-loop stochastic series expansion (SSE) for XXZ models, an SSE for transverse-field Ising models with random fields, and a continuous-time worm algorithm with per-site random transverse fields, pyrochlore fields along any direction and hexagon moves. Replica exchange in temperature, checkpointing and a provenance record for every run. Before running, it says which tasks it can do on a given model file and with which engine. Each engine is checked against the Bethe ansatz, free fermions and exact diagonalization.
           </p>
           <div class="stack"><span>C++20</span><span>Python</span><span>nanobind</span><span>SSE</span><span>Worm</span></div>
         </a>
@@ -327,7 +335,7 @@
         <a class="code-card featured" href="https://github.com/ze-bang/DMRG_Spin" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-link"></i><strong>DMRG_Spin &mdash; Density-Matrix Renormalization Group</strong></div>
           <p>
-            One interface to three matrix-product-state engines, TeNPy, block2 and ITensorMPS on the GPU, for any spin lattice and any spin length read from the shared spin_model file: finite clusters, cylinders and tori, and infinite cylinders with momentum-resolved transfer-matrix spectra. Ground and excited states with truncation analysis; time evolution by TEBD and TDVP; finite temperature by purification and METTS; dynamical correlations and spectra at zero and finite temperature, from real time or the correction vector, with sum-rule and detailed-balance checks and quantum Fisher information. Each engine is checked against exact diagonalization on every model it accepts, and refuses the others with the reason.
+            One interface to three matrix-product-state engines, TeNPy, block2 and ITensorMPS on the GPU, for any spin lattice and any spin length read from the shared spin_model file: finite clusters, cylinders and tori, and infinite cylinders with momentum-resolved transfer-matrix spectra. Ground and excited states with truncation analysis; time evolution by TEBD and TDVP; finite temperature by purification and METTS; dynamical correlations and spectra at zero and finite temperature, from real time or the correction vector, with sum-rule and detailed-balance checks and quantum Fisher information. Before running, it says which tasks it can do on a given model file; disordered models run one drawn realization at a time. Each engine is checked against exact diagonalization on every model it accepts, and refuses the others with the reason.
           </p>
           <div class="stack"><span>Python</span><span>TeNPy</span><span>block2</span><span>ITensors</span><span>GPU</span></div>
         </a>
@@ -335,7 +343,7 @@
         <a class="code-card featured" href="https://github.com/ze-bang/spin_model" target="_blank" rel="noopener">
           <div class="card-head"><i class="fas fa-file-code"></i><strong>spin_model &mdash; one model file for spin codes</strong></div>
           <p>
-            A JSON format and its reference reader for any spin Hamiltonian: a lattice (unit cell, bonds, plaquettes, cluster) or an explicit site list, any spin length on each site, and any sum of products of spin operators, from exchange matrices and single-ion anisotropy to ring exchange. The reader checks Hermiticity, finds conserved quantities, computes a model hash that each result records, and provides a reference exact diagonalization for any spin, the classical energy and a QMC sign certificate. Codes refuse, with the reason, any term they cannot treat.
+            A JSON format and its reference reader for any spin Hamiltonian: a lattice (unit cell, bonds, plaquettes, cluster) or an explicit site list, any spin length on each site, and any sum of products of spin operators, from exchange matrices and single-ion anisotropy to ring exchange. The reader checks Hermiticity, finds conserved quantities, computes a model hash that each result records, and provides a reference exact diagonalization for any spin, the classical energy and a QMC sign certificate. Version 1.1 adds quenched disorder: any term&rsquo;s couplings or fields can be drawn from a named distribution, reproducibly, into ordinary model files. Codes refuse, with the reason, any term they cannot treat.
           </p>
           <div class="stack"><span>Python</span><span>JSON</span><span>ED</span></div>
         </a>
